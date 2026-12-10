@@ -32,7 +32,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist | Out-Null
-          jpackage --type exe --name UltimateClient --app-version 0.1.0 --input build/package-input --main-jar UltimateClient.jar --main-class de.ultimateclient.launcher.LauncherApp --dest dist --win-shortcut --win-menu
+          jpackage --type exe --name UltimateClient --app-version 0.1.0 --input build/package-input --main-jar UltimateClient.jar --main-class de.ultimateclient.launcher.LauncherApp --dest dist --win-shortcut --win-menu --win-dir-chooser --win-per-user-install
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
