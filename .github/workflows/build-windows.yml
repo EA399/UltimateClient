@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'launcher/**'
+      - 'ultimateclient/launcher/**'
       - '.github/workflows/build-windows.yml'
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force build/classes | Out-Null
           New-Item -ItemType Directory -Force build/package-input | Out-Null
-          javac -encoding UTF-8 -d build/classes launcher/src/main/java/de/ultimateclient/launcher/LauncherApp.java
+          javac -encoding UTF-8 -d build/classes ultimateclient/launcher/src/main/java/de/ultimateclient/launcher/LauncherApp.java
           jar --create --file build/package-input/UltimateClient.jar --main-class de.ultimateclient.launcher.LauncherApp -C build/classes .
 
       - name: Package Windows EXE
