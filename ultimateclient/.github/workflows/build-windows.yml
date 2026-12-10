@@ -1,0 +1,41 @@
+name: Build UltimateClient for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'launcher/**'
+      - '.github/workflows/build-windows.yml'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Compile launcher
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/classes | Out-Null
+          New-Item -ItemType Directory -Force build/package-input | Out-Null
+          javac -encoding UTF-8 -d build/classes launcher/src/main/java/de/ultimateclient/launcher/LauncherApp.java
+          jar --create --file build/package-input/UltimateClient.jar --main-class de.ultimateclient.launcher.LauncherApp -C build/classes .
+
+      - name: Package Windows EXE
+        shell: pwsh
+        run: |
+          jpackage --type exe --name UltimateClient --app-version 0.1.0 --input build/package-input --main-jar UltimateClient.jar --main-class de.ultimateclient.launcher.LauncherApp --dest dist --win-shortcut --win-menu
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: UltimateClient-Windows-EXE
+          path: dist/*.exe
+          if-no-files-found: error
