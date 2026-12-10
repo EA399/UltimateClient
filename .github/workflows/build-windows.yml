@@ -31,6 +31,7 @@ jobs:
       - name: Package Windows EXE
         shell: pwsh
         run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
           jpackage --type exe --name UltimateClient --app-version 0.1.0 --input build/package-input --main-jar UltimateClient.jar --main-class de.ultimateclient.launcher.LauncherApp --dest dist --win-shortcut --win-menu
 
       - name: Upload EXE
